@@ -1,0 +1,43 @@
+/* Cards */
+.detail {
+	position: relative;
+	z-index: 2;
+}
+.cards {
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+	padding: 2rem 0;
+
+	.card {
+		width: clamp(250px, 50vw, 300px);
+		height: clamp(350px, 50vh, 400px);
+		background-color: var(--primary-color);
+		border: 2px solid var(--font-base-color);
+		border-radius: 12px;
+
+		cursor: grab;
+		transition: box-shadow 0.3s ease;
+		color: var(--font-base-color);
+
+		&.yellow {
+			background-color: yellowgreen;
+		}
+
+		&.salmon {
+			background-color: salmon;
+		}
+
+		&.orange {
+			background-color: orangered;
+		}
+
+		&:hover {
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+		}
+
+		&:active {
+			cursor: grabbing;
+		}
+	}
+}

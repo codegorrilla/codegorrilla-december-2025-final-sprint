@@ -1,0 +1,59 @@
+/* vertical auto-scrolling marquee => marquee component */
+.marquee-v_container {
+	--marquee-v-speed: 20s;
+	--marquee-v-hover-offset: -50px;
+	--marquee-v-hover-transition-speed: 1s;
+
+	overflow: hidden;
+	height: 100vh;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+
+	.marquee-v_content {
+		writing-mode: vertical-lr;
+		text-orientation: mixed;
+		background-color: transparent;
+		transform: rotate(-180deg);
+
+		div {
+			gap: 30px;
+			font-size: clamp(2vh, 8rem, 5vh);
+			font-variation-settings: "wght" 900;
+			color: #7259ec;
+			white-space: nowrap;
+
+			-webkit-animation: animate-marquee-v var(--marquee-v-speed) infinite
+				linear;
+			animation: animate-marquee-v var(--marquee-v-speed) infinite linear;
+			transition: var(--marquee-v-hover-transition-speed) margin-top ease-out;
+			will-change: transform, margin-top;
+		}
+
+		&:hover {
+			div {
+				-webkit-animation-play-state: paused;
+				animation-play-state: paused;
+				margin-top: var(--marquee-v-hover-offset);
+			}
+		}
+	}
+}
+
+@-webkit-keyframes animate-marquee-v {
+	0% {
+		transform: translateY(0%) translateZ(0);
+	}
+	100% {
+		transform: translateY(-300%) translateZ(0);
+	}
+}
+
+@keyframes animate-marquee-v {
+	0% {
+		transform: translateY(0%) translateZ(0);
+	}
+	100% {
+		transform: translateY(-300%) translateZ(0);
+	}
+}
